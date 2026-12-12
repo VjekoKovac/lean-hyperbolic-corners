@@ -1,7 +1,8 @@
 # The maximum density of a planar set without hyperbolic corners
 
-Lean 4 formalization of Theorem 1 of Aleksandar Bulj and Vjekoslav Kovač,
-12 December 2026. Both bounds are proved in this repository.
+Lean 4 formalization of a result proven by ChatGPT-6.3 Astra, 
+orchestrated by Aleksandar Bulj and Vjekoslav Kovač, 
+on 12 December 2026.
 
 For real $R>0$, let $M(R)$ be the supremum of the Lebesgue measures of
 all Lebesgue-measurable subsets of $[0,R]^2$ containing no triple
@@ -20,15 +21,6 @@ $$
 The logarithm is natural. The sets are measurable in the Lebesgue
 completion. Containment and avoidance are pointwise.
 
-## Reading the result
-
-~~~lean
-import Solution
-
-#check HyperbolicCorners.theorem1
-#print axioms HyperbolicCorners.theorem1
-~~~
-
 | File | Purpose |
 | --- | --- |
 | [Challenge.lean](Challenge.lean) | Independently reviewed statement and the three mathematical definitions, importing only Mathlib |
@@ -38,19 +30,6 @@ import Solution
 | [Axioms.lean](Axioms.lean) and [verification guide](docs/verification.md) | Commands, raw checker output, trust assumptions and limitations |
 | [AI reviews](reviews/) | Separate checks of the statement, exposition and mathematical arguments |
 | [formalization.yaml](formalization.yaml) and [comparator.json](comparator.json) | Project metadata and the comparison target for Palomar |
-
-## Reproducing the checks
-
-Use a Linux checkout with Git, Elan, Python 3 and bubblewrap. The toolchain
-and dependency revisions are pinned. Run from the repository root.
-
-~~~bash
-bash scripts/cache.sh
-bash scripts/build.sh
-bash scripts/compare.sh
-bash scripts/negative-control.sh
-bash scripts/replay.sh
-~~~
 
 The [Lean build workflow](.github/workflows/lean.yml) starts on push,
 pull request or manual dispatch. The [archived checks](verification/)
@@ -63,10 +42,8 @@ The standalone challenge has one intentional `sorry` for its target.
 The solution never imports the challenge. The proof and all definitions
 used by it have zero admissions.
 
-## Authorship and reuse
-
 The formalization authors are Aleksandar Bulj and Vjekoslav Kovač.
 Codex AI agents developed the Lean proofs and documentation and performed
-the labelled AI reviews. No human sign-off is recorded here.
+the labelled AI reviews.
 The [notice](NOTICE) identifies reused Lean results, adaptations and
 upstream revisions. The project is distributed under [Apache 2.0](LICENSE).
