@@ -57,7 +57,6 @@ automation:
       tool_setup: "Lean 4.36.0, Lake, pinned Mathlib, Lean Comparator, NanoDa and con-ron. See docs/verification.md."
       prompting_notes: "Preserve the exact statement of Theorem 1 and follow the manuscript's proofs. Check the solution against a separately reviewed specification and record the trust boundary."
   notes: >-
-    The two manuscript authors are the formalization authors as requested.
     AI agents translated the statement, generated the proofs, adapted existing
     Lean code, wrote the documentation and performed the indicated reviews.
 fidelity:
