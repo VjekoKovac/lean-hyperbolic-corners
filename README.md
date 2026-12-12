@@ -18,9 +18,6 @@ $$
 R^2 \exp(-C\sqrt{\log R})\le M(R)\le R^2 \exp(-c\sqrt{\log R}).
 $$
 
-The logarithm is natural. The sets are measurable in the Lebesgue
-completion. Containment and avoidance are pointwise.
-
 | File | Purpose |
 | --- | --- |
 | [Challenge.lean](Challenge.lean) | Independently reviewed statement and the three mathematical definitions, importing only Mathlib |
