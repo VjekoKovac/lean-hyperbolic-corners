@@ -1,0 +1,25 @@
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lake --version
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+$ sha256sum Challenge.lean comparator.json scripts/negative-control.sh
+5df621768e46f8036e792f04536de15da7afc2b8ad0056211af6a1fdc3a4a652  Challenge.lean
+64fc8619ee5047c3c45fb4a27ae973c80edee5dc2df3bc10f7e89bd6490e0f06  comparator.json
+f5a739ab0c3451d978b5f3a67b7fb95c23a945359a7b9af2362fa9942a9aaddb  scripts/negative-control.sh
+$ verification/host/run.sh bash scripts/negative-control.sh
+Negative control with Challenge as both modules
+$ lake comparator --config "$tempdir/control.json"
+Resolving dependencies
+Building Challenge
+⚠ [5250/5252] Replayed Challenge
+warning: Challenge.lean:30:8: declaration uses `sorry`
+Build completed successfully (5252 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HyperbolicCorners.theorem1, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Challenge
+⚠ [5250/5252] Replayed Challenge
+warning: Challenge.lean:30:8: declaration uses `sorry`
+Build completed successfully (5252 jobs).
+error: Illegal axiom detected: 'sorryAx'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HyperbolicCorners.theorem1, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Comparator exit status = 1
+The unproved candidate was rejected for the expected reason.

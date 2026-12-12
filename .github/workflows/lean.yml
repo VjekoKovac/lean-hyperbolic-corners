@@ -1,0 +1,45 @@
+name: Lean build
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+env:
+  LEAN_NUM_THREADS: 2
+
+jobs:
+  verify:
+    name: Build and verify Theorem 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+      - name: Check the project imports and specification
+        run: python3 scripts/audit.py
+      - name: Fetch compiled dependencies
+        run: bash scripts/cache.sh
+      - name: Build the proof and print the axiom reports
+        run: bash scripts/build.sh
+      - name: Build pinned bubblewrap for Comparator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq meson ninja-build libcap-dev pkg-config
+          wrapper="$(bash scripts/install-bwrap.sh "$RUNNER_TEMP/bwrap-bin")"
+          echo "COMPARATOR_BWRAP=$wrapper" >> "$GITHUB_ENV"
+      - name: Compare the challenge and replay the proof
+        run: bash scripts/compare.sh
+      - name: Check that the unproved candidate is rejected
+        run: bash scripts/negative-control.sh
+      - name: Independent verified replay with con-ron
+        run: bash scripts/replay.sh

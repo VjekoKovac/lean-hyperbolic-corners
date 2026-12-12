@@ -1,0 +1,14 @@
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lake --version
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+$ lake build Solution
+Build completed successfully (6632 jobs).
+$ tempdir="$(mktemp -d .lake/replay.XXXXXXXX)"
+$ lake env leanexport Solution -- Quot Quot.mk Quot.lift Quot.ind HyperbolicCorners.theorem1 propext Classical.choice Quot.sound Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam > "$tempdir/solution.ndjson"
+$ (cd "$tempdir" && sha256sum solution.ndjson)
+bd87bbc88128eb4092116ae1a574f575f8557ca9d92405f32d277569f061124a  solution.ndjson
+$ lake env con-ron --verified --jobs=2 "$tempdir/solution.ndjson"
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 56522 declarations (--verified)
+con-ron exit status = 0

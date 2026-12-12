@@ -1,0 +1,19 @@
+$ sha256sum Challenge.lean Solution.lean comparator.json
+5df621768e46f8036e792f04536de15da7afc2b8ad0056211af6a1fdc3a4a652  Challenge.lean
+7ced5709241c4e053a08eaa9efb80035dbb755422c87932c92c98ebbaddc1d6f  Solution.lean
+64fc8619ee5047c3c45fb4a27ae973c80edee5dc2df3bc10f7e89bd6490e0f06  comparator.json
+$ verification/host/run.sh bash scripts/compare.sh
+Resolving dependencies
+Building Challenge
+⚠ [5250/5252] Replayed Challenge
+warning: Challenge.lean:30:8: declaration uses `sorry`
+Build completed successfully (5252 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HyperbolicCorners.theorem1, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (6632 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HyperbolicCorners.theorem1, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

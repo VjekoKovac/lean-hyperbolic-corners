@@ -1,0 +1,11 @@
+$ actionlint --version
+1.7.12
+installed by downloading from release page
+built with go1.26.1 compiler for linux/amd64
+$ actionlint .github/workflows/lean.yml
+PASS
+$ for f in scripts/*.sh verification/host/{run.sh,offline-bwrap}; do bash -n "$f" || exit 1; done
+PASS
+$ sha256sum scripts/install-bwrap.sh ../dev/palomar/scripts/install_bwrap.sh
+0fd9867a3d00901d4e6967e206b563a63db90e8cd16576eaa974a78043921d49  scripts/install-bwrap.sh
+0fd9867a3d00901d4e6967e206b563a63db90e8cd16576eaa974a78043921d49  ../dev/palomar/scripts/install_bwrap.sh

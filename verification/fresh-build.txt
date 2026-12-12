@@ -1,0 +1,114 @@
+Independent rebuild with an empty project build directory and pinned dependency cache
+$ LEAN_NUM_THREADS=2 lake build
+✔ [5742/5783] Built HyperbolicCorners.Auto.Shears (4.4s)
+✔ [5751/5783] Built HyperbolicCorners.Auto.Walks (3.3s)
+✔ [5755/5787] Built HyperbolicCorners.Auto.CellBalance (1.6s)
+✔ [5756/5787] Built HyperbolicCorners.Auto.Matching (1.8s)
+✔ [5757/5793] Built HyperbolicCorners.Auto.Law (1.6s)
+✔ [5763/5793] Built HyperbolicCorners.Auto.Frames (1.8s)
+✔ [5767/5793] Built HyperbolicCorners.Defs (1.6s)
+✔ [5769/5795] Built HyperbolicCorners.Auto.Retention (1.0s)
+✔ [5771/5795] Built HyperbolicCorners.Auto.FromLaw (2.2s)
+✔ [5772/5795] Built HyperbolicCorners.Auto.Windows (2.1s)
+✔ [5773/5795] Built HyperbolicCorners.Auto.Reduction (3.8s)
+✔ [5774/5795] Built HyperbolicCorners.Auto.Symmetry (3.5s)
+✔ [5775/5795] Built HyperbolicCorners.Auto.Domain (2.3s)
+✔ [5781/5795] Built HyperbolicCorners.Auto.Marked (4.1s)
+✔ [5783/5795] Built HyperbolicCorners.Extrema (1.6s)
+✔ [5785/5795] Built HyperbolicCorners.Auto.Invariance (1.8s)
+✔ [5787/5797] Built HyperbolicCorners.Auto.Invert (1.7s)
+✔ [5789/5797] Built HyperbolicCorners.Auto.FromGraph (1.8s)
+✔ [5790/5797] Built HyperbolicCorners.Auto.Supply (2.4s)
+✔ [5793/5819] Built HyperbolicCorners.Auto.Entropy (4.1s)
+✔ [5805/5829] Built HyperbolicCorners.Auto.RandomGrids (2.5s)
+✔ [5807/5829] Built HyperbolicCorners.Auto.Lower (3.1s)
+✔ [5809/5829] Built HyperbolicCorners.Auto.Displacement (1.8s)
+✔ [5811/5829] Built HyperbolicCorners.Auto.GridProfile (2.3s)
+✔ [5813/5829] Built HyperbolicCorners.Auto.Fourier (3.0s)
+✔ [5814/5829] Built HyperbolicCorners.Auto.Passage (2.7s)
+✔ [5817/5835] Built HyperbolicCorners.Auto.Sample (2.3s)
+✔ [5820/5849] Built HyperbolicCorners.Auto.RowIntegral (3.2s)
+✔ [5827/5851] Built HyperbolicCorners.Auto.SampleIntegral (2.1s)
+✔ [5837/5857] Built HyperbolicCorners.Auto.Cutoff (2.6s)
+✔ [5839/5857] Built HyperbolicCorners.Auto.Localization (3.1s)
+✔ [5841/5857] Built HyperbolicCorners.Auto.StationaryWeight (2.4s)
+✔ [5845/5857] Built HyperbolicCorners.Auto.DisplacementDensity (1.5s)
+✔ [5849/5857] Built HyperbolicCorners.Auto.GridSmoothing (1.6s)
+✔ [5851/5857] Built HyperbolicCorners.Auto.Transport (1.8s)
+✔ [5853/5889] Built HyperbolicCorners.Auto.UpperGrid (1.0s)
+✔ [6569/6591] Built HyperbolicCorners.Auto.Stationary (3.0s)
+✔ [6577/6593] Built HyperbolicCorners.Auto.ShiftBound (1.8s)
+✔ [6579/6605] Built HyperbolicCorners.Auto.IntegralPlancherel (2.3s)
+✔ [6581/6609] Built HyperbolicCorners.Auto.Schur (1.0s)
+✔ [6586/6609] Built HyperbolicCorners.Auto.Coefficient (2.2s)
+✔ [6589/6609] Built HyperbolicCorners.Auto.Nonstationary (3.9s)
+✔ [6590/6609] Built HyperbolicCorners.Auto.Gram (3.1s)
+✔ [6591/6609] Built HyperbolicCorners.Auto.Correlation (2.6s)
+✔ [6595/6609] Built HyperbolicCorners.Auto.Trunc (3.1s)
+✔ [6597/6617] Built HyperbolicCorners.Auto.OnSign (3.7s)
+✔ [6599/6617] Built HyperbolicCorners.Auto.Operator (5.0s)
+✔ [6600/6617] Built HyperbolicCorners.Auto.Expansion (2.2s)
+✔ [6603/6617] Built HyperbolicCorners.Auto.Shells (3.6s)
+✔ [6605/6623] Built HyperbolicCorners.Auto.Slices (2.6s)
+✔ [6607/6623] Built HyperbolicCorners.Auto.Tent (3.3s)
+✔ [6609/6623] Built HyperbolicCorners.Auto.ShiftBlock (2.4s)
+✔ [6611/6632] Built HyperbolicCorners.Auto.InvertPiece (2.1s)
+✔ [6613/6632] Built HyperbolicCorners.Auto.Weighted (2.1s)
+✔ [6614/6632] Built HyperbolicCorners.Auto.Dyadic (1.7s)
+✔ [6616/6639] Built HyperbolicCorners.Auto.Rescale (2.6s)
+✔ [6620/6639] Built HyperbolicCorners.Auto.FrequencyLimit (2.3s)
+✔ [6622/6639] Built HyperbolicCorners.Auto.Difference (1.6s)
+✔ [6624/6639] Built HyperbolicCorners.Auto.Band (2.4s)
+✔ [6626/6639] Built HyperbolicCorners.Auto.Elementary (2.2s)
+✔ [6627/6639] Built HyperbolicCorners.Auto.Inversion (1.0s)
+✔ [6630/6639] Built HyperbolicCorners.Auto.Telescope (2.9s)
+✔ [6632/6639] Built HyperbolicCorners.Auto.Upper (1.6s)
+✔ [6634/6639] Built Solution (1.9s)
+✔ [6637/6639] Built HyperbolicCorners (2.6s)
+Build completed successfully (6639 jobs).
+$ lake env lean Axioms.lean
+def HyperbolicCorners.CornerFree : Set (ℝ × ℝ) → Prop :=
+fun A => ∀ (x y t : ℝ), 0 < t → (x, y) ∈ A → (x + t, y) ∈ A → (x, y + 1 / t) ∈ A → False
+def HyperbolicCorners.Admissible : ℝ → Set (ℝ × ℝ) → Prop :=
+fun R A =>
+  MeasureTheory.NullMeasurableSet A MeasureTheory.volume ∧
+    A ⊆ Set.Icc 0 R ×ˢ Set.Icc 0 R ∧ HyperbolicCorners.CornerFree A
+def HyperbolicCorners.M : ℝ → ℝ :=
+fun R => sSup {a | ∃ A, HyperbolicCorners.Admissible R A ∧ a = MeasureTheory.volume.real A}
+HyperbolicCorners.theorem1 :
+  ∃ c C R₀,
+    0 < c ∧
+      0 < C ∧
+        ∀ (R : ℝ),
+          R₀ ≤ R →
+            R ^ 2 * Real.exp (-C * √(Real.log R)) ≤ HyperbolicCorners.M R ∧
+              HyperbolicCorners.M R ≤ R ^ 2 * Real.exp (-c * √(Real.log R))
+'HyperbolicCorners.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Shear.twoShearExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Shear.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Shear.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Shear.marked_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Shear.law_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.balanced_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Shear.graph_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.walk_corner_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.walks_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.exists_retained_walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.lower_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.M_le_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.upper_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.entropy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Smoothing.smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.local_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.stationaryPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.nonstationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.StationaryBound.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.onSign_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.shell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.local_of_frequency_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Auto.integral_norm_sq_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.elementary_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

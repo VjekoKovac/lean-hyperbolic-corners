@@ -1,0 +1,68 @@
+The maximum density of a planar set without hyperbolic corners
+Formalization authors: Aleksandar Bulj and Vjekoslav Kovač
+
+Source: the manuscript by Aleksandar Bulj and Vjekoslav Kovač dated
+12 December 2026, Theorem 1. Its source file and digest are identified in
+formalization.yaml. The earlier preprint listed there provides background.
+
+Lean proofs and automation
+
+1. Joris Roos, lean-dfr. Copyright (c) 2026 Joris Roos. All rights reserved.
+   Apache License 2.0.
+   https://github.com/roos-j/lean-dfr/tree/ae7ca1ad73ec28df0d92641b573f792bd4d6c7de
+
+   DFR/Auto/IntegralPlancherel.lean is reproduced without changes as
+   HyperbolicCorners/Auto/IntegralPlancherel.lean. Its SHA-256 digest is
+   9b0d73a744fd0803cc643a70c0bad038ddaff29c34d36c1086229d3a0f9f41ea.
+   It supplies the integral Plancherel and Parseval identities.
+
+   RowIntegral.lean and Stationary.lean adapt the local derivative and
+   integration by parts arguments from DFR/Auto/VanDerCorput.lean to
+   the hyperbolic phase. Schur.lean adapts mfk_sqrt_sq and mfk_schur
+   from DFR/Auto/MonomialSmoothing/GlobalSmoothingAndOriginalMonomials.lean
+   to almost-everywhere bounds with product measure. The source headers
+   identify the original generators as Claude or Codex.
+
+2. Vjekoslav Kovač, lean-carbery-rectangle. Apache License 2.0.
+   https://github.com/VjekoKovac/lean-carbery-rectangle/tree/40c986f4ba9ff97b56cfe010af2a84de3d7d48b1
+
+   The extremal area lemmas in HyperbolicCorners/Extrema.lean follow
+   Carbery/Extrema.lean. This project adapts the metadata checker and
+   verification workflow. The two host support scripts in verification/host
+   are reproduced from that repository and originate in lean-variation-graphs.
+   https://github.com/VjekoKovac/lean-variation-graphs/tree/ca34f8bdef70eed752e285ed7189e28c9a57dd9e
+
+3. The Lean community's Mathlib library supplies the underlying measure
+   theory, real and complex analysis, Fourier theory and proof-producing
+   tactics. The dependency revisions are recorded in lake-manifest.json.
+   https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+This project was developed with Codex AI assistance as recorded in
+formalization.yaml. Its reviews are identified as AI reviews.
+
+4. PalomarSubmission, scripts/install_bwrap.sh, reproduced verbatim as
+   scripts/install-bwrap.sh for the ephemeral GitHub Actions runner.
+   https://github.com/PalomarRegistry/PalomarSubmission/tree/e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+   The following licence applies to this script.
+
+MIT License
+
+Copyright (c) 2026 Kim Morrison
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

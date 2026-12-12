@@ -1,0 +1,9 @@
+$ python3 scripts/audit.py
+Scanned 67 Lean files. One placeholder in the standalone Challenge.
+Solution imports 61 project modules transitively. Challenge is absent.
+No admission, axiom declaration or native proof marker found outside the challenge.
+Identical source types for theorem1 and matching source definitions of CornerFree, Admissible and M.
+5df621768e46f8036e792f04536de15da7afc2b8ad0056211af6a1fdc3a4a652 Challenge.lean
+ee53c54715bf2de2a93fd37eb177c8c9606f7b8ba7281a7faca41b3fcc2a073e HyperbolicCorners/Defs.lean
+7ced5709241c4e053a08eaa9efb80035dbb755422c87932c92c98ebbaddc1d6f Solution.lean
+64fc8619ee5047c3c45fb4a27ae973c80edee5dc2df3bc10f7e89bd6490e0f06 comparator.json

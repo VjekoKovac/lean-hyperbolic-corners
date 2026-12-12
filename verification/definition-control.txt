@@ -1,0 +1,15 @@
+$ verification/host/run.sh bash scripts/definition-control.sh
+Negative control with the same theorem and M replaced by 1 + M only in Challenge
+$ (cd "$tempdir" && lake comparator --config comparator.json)
+✔ [6618/6632] Built HyperbolicCorners.Auto.OnSign (4.7s)
+✔ [6620/6632] Built HyperbolicCorners.Auto.Difference (2.4s)
+✔ [6622/6632] Built HyperbolicCorners.Auto.FrequencyLimit (2.7s)
+✔ [6624/6632] Built HyperbolicCorners.Auto.Inversion (2.5s)
+✔ [6626/6632] Built HyperbolicCorners.Auto.Telescope (3.1s)
+✔ [6628/6632] Built HyperbolicCorners.Auto.Upper (2.0s)
+✔ [6630/6632] Built Solution (1.7s)
+Build completed successfully (6632 jobs).
+error: Const does not match between challenge and target 'HyperbolicCorners.M'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HyperbolicCorners.theorem1, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Comparator exit status = 1
+The altered definition was rejected for the expected reason.

@@ -1,0 +1,2 @@
+$ python3 scripts/index.py
+Indexed 780 declarations in 65 modules, including 568 lemmas and theorems.

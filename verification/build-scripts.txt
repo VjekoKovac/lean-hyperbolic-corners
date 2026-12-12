@@ -1,0 +1,55 @@
+$ bash scripts/cache.sh
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 3246 file(s)
+$ bash scripts/build.sh
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+Build completed successfully (6639 jobs).
+def HyperbolicCorners.CornerFree : Set (ℝ × ℝ) → Prop :=
+fun A => ∀ (x y t : ℝ), 0 < t → (x, y) ∈ A → (x + t, y) ∈ A → (x, y + 1 / t) ∈ A → False
+def HyperbolicCorners.Admissible : ℝ → Set (ℝ × ℝ) → Prop :=
+fun R A =>
+  MeasureTheory.NullMeasurableSet A MeasureTheory.volume ∧
+    A ⊆ Set.Icc 0 R ×ˢ Set.Icc 0 R ∧ HyperbolicCorners.CornerFree A
+def HyperbolicCorners.M : ℝ → ℝ :=
+fun R => sSup {a | ∃ A, HyperbolicCorners.Admissible R A ∧ a = MeasureTheory.volume.real A}
+HyperbolicCorners.theorem1 :
+  ∃ c C R₀,
+    0 < c ∧
+      0 < C ∧
+        ∀ (R : ℝ),
+          R₀ ≤ R →
+            R ^ 2 * Real.exp (-C * √(Real.log R)) ≤ HyperbolicCorners.M R ∧
+              HyperbolicCorners.M R ≤ R ^ 2 * Real.exp (-c * √(Real.log R))
+'HyperbolicCorners.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Shear.twoShearExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Shear.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Shear.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Shear.marked_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Shear.law_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.balanced_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Shear.graph_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.walk_corner_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.walks_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.exists_retained_walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.lower_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.M_le_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.upper_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.entropy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Smoothing.smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.local_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.stationaryPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.nonstationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.StationaryBound.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.onSign_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.shell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.Fourier.local_of_frequency_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Auto.integral_norm_sq_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HyperbolicCorners.elementary_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the three-axiom allowlist on 29 declarations.

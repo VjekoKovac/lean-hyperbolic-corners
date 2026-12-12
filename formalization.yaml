@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "The maximum density of a planar set without hyperbolic corners"
+  authors: ["Aleksandar Bulj", "Vjekoslav Kovač"]
+  responsible_maintainers: ["Vjekoslav Kovač"]
+  license: "Apache-2.0"
+  description: >-
+    For real R > 0 let M(R) be the supremum of the planar Lebesgue measures
+    of all Lebesgue-measurable sets A ⊆ [0,R]² for which there are no
+    x,y ∈ ℝ and t > 0 with (x,y), (x+t,y) and (x,y+1/t) all in A.
+    There exist absolute real constants c,C > 0 and a real threshold R₀
+    such that for every real R ≥ R₀,
+    R² exp(−C √(log R)) ≤ M(R) ≤ R² exp(−c √(log R)),
+    where log is the natural logarithm. Both bounds are proved unconditionally.
+classification:
+  arxiv: ["math.CA", "math.CO"]
+  msc2020: ["28A75", "42B20", "05D10"]
+sources:
+  - title: "The maximum density of a planar set without hyperbolic corners"
+    authors: ["Aleksandar Bulj", "Vjekoslav Kovač"]
+    type: "manuscript"
+    id: "SHA256:2cce26d2260eac96e33c5a42103bc33697374ca7907cd3c92e64261a3cfda360"
+    location: "Theorem 1 in the introduction, proved in Sections 2–4"
+    relationship: "formalizes"
+    note: "The source is hyperbolic_corners_bounds.tex dated 12 December 2026."
+  - title: "On hyperbolic corners and unit-area triangles in planar sets of large measure"
+    authors: ["Aleksandar Bulj", "Vjekoslav Kovač"]
+    id: "arXiv:2605.30033v1"
+    type: "preprint"
+    relationship: "background"
+    note: "The earlier bounds are background for the manuscript."
+related_formalizations:
+  - id: "https://github.com/roos-j/lean-dfr/tree/ae7ca1ad73ec28df0d92641b573f792bd4d6c7de"
+    relationship: "adapts"
+    note: "Joris Roos's Apache-2.0 Lean sources supply the integral Plancherel theorem and parts of the oscillatory integral and Schur arguments. See NOTICE."
+  - id: "https://github.com/VjekoKovac/lean-carbery-rectangle/tree/40c986f4ba9ff97b56cfe010af2a84de3d7d48b1"
+    relationship: "adapts"
+    note: "The extremal area API, metadata checks and local verification procedures follow this project."
+status:
+  scope: "The complete two-sided statement of Theorem 1 for the supremum over completed Lebesgue-measurable sets, with real side lengths and pointwise corner avoidance."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "HyperbolicCorners.theorem1"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "Codex Work Mode, parallel Lean development and separate AI reviews"
+      tool_setup: "Lean 4.36.0, Lake, pinned Mathlib, Lean Comparator, NanoDa and con-ron. See docs/verification.md."
+      prompting_notes: "Preserve the exact statement of Theorem 1 and follow the manuscript's proofs. Check the solution against a separately reviewed specification and record the trust boundary."
+  notes: >-
+    The two manuscript authors are the formalization authors as requested.
+    AI agents translated the statement, generated the proofs, adapted existing
+    Lean code, wrote the documentation and performed the indicated reviews.
+fidelity:
+  divergences: >-
+    The statement has the full scope of Theorem 1. In the proof, a minimum-norm
+    frame selects each lattice, a unique marked point implements the second
+    moment estimate, and a quadratic discrepancy argument selects samples.
+    A finite grid of shifts replaces continuous shifts in the construction.
+    The local smoothing argument treats compact indicators directly, averages
+    over translates of the localization square and compares two positive tent
+    widths. It uses a polynomial density on [1,2], two nonstationary integrations
+    by parts and the one amplitude derivative needed for the row estimate.
+    See docs/proof.md for all changes of constants and auxiliary statements.
+review:
+  status: "AI-reviewed for statement fidelity, proof correctness and presentation. No human sign-off is recorded."
+  reviewers: ["Codex AI reviewers"]
+  notes: "Reviews identify the contributors' own modules and the scope of independent checks. See reviews/ and verification/."
+alignment:
+  namespace: "HyperbolicCorners"
+  statements:
+    - {source: "Theorem 1", lean: "HyperbolicCorners.theorem1", module: "Solution", status: "proved"}
+    - {source: "Section 2, lower estimate", lean: "HyperbolicCorners.lower_bound", module: "HyperbolicCorners.Auto.Lower", status: "proved"}
+    - {source: "Lemma 2, graph construction", lean: "HyperbolicCorners.Shear.graph_lemma", module: "HyperbolicCorners.Auto.Supply", status: "proved"}
+    - {source: "Section 3, entropy loss across the scales", lean: "HyperbolicCorners.upper_scales", module: "HyperbolicCorners.Auto.UpperGrid", status: "proved"}
+    - {source: "Lemma 3, after fixing the probability density and local constant", lean: "HyperbolicCorners.Smoothing.smoothing", module: "HyperbolicCorners.Auto.Localization", status: "proved", note: "Applied in UpperGrid with the local estimate proved in Upper."}
+    - {source: "Section 4, local smoothing for the required indicators", lean: "HyperbolicCorners.Fourier.local_smoothing", module: "HyperbolicCorners.Auto.Upper", status: "proved"}
+    - {source: "Sections 3 and 4, upper estimate", lean: "HyperbolicCorners.upper_bound", module: "HyperbolicCorners.Auto.Upper", status: "proved"}
+acknowledgements: >-
+  Mathlib supplies real and complex analysis, integration, probability, Fourier
+  theory and proof-producing tactics. Reused Lean code and its provenance are
+  listed in NOTICE.
