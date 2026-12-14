@@ -218,7 +218,7 @@ $0\log 0=0$. Nesting cancels the tangent term.
 ```math
 \begin{array}{l}
 d = \left\lceil\frac{\log(4096P)+2L}{\sigma\log 2}\right\rceil, \\[3pt]
-K&= \max\left(512P,\frac{2\log(4096P)+2}{\sigma\log 2}+12\right).
+K = \max\left(512P,\frac{2\log(4096P)+2}{\sigma\log 2}+12\right).
 \end{array}
 ```
 
