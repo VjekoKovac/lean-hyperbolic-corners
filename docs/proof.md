@@ -65,7 +65,7 @@ units, and $i+h,i+k$ occur at its two ends, the following system has
 no solution in real $s,z$.
 
 $$
- sz=D,\ \ \  Q^7\le s,z\le Q^9,\ \ \  |s-h|<1,\ \ \  |z-k|<1 .
+ sz=D,  Q^7\le s,z\le Q^9,  |s-h|<1,  |z-k|<1 .
 $$
 
 The formal proof constructs this graph as follows.
@@ -77,7 +77,7 @@ The formal proof constructs this graph as follows.
    lattice meets $W$ and avoids $E$, where
 
    $$
-   W=\{(u,v):Q^{-3}<v<Q^{-2},\ |uv|<\eta\},\ \ \ 
+   W=\{(u,v):Q^{-3}<v<Q^{-2},\ |uv|<\eta\}, 
    E=\{(u,v):Q^3<u<Q^8,\ |uv|<2\eta\}.
    $$
 
@@ -126,8 +126,8 @@ The formal proof constructs this graph as follows.
    with
 
    $$
-   a=\delta_0/32,\ \ \ 
-   T=\max\{4,e^\alpha,(24/\alpha)^2,2/\delta_0\},\ \ \  Q\ge T .
+   a=\delta_0/32, 
+   T=\max\{4,e^\alpha,(24/\alpha)^2,2/\delta_0\},  Q\ge T .
    $$
 
 ### Walks and choice of parameters
@@ -209,7 +209,7 @@ smoothness. The proof uses this one density throughout.
 3. **Constants.** Define $P=\max(48048,256B)$ and choose
 
    $$
-   d=\left\lceil\frac{\log(4096P)+2L}{\sigma\log 2}\right\rceil,\ \ \ 
+   d=\left\lceil\frac{\log(4096P)+2L}{\sigma\log 2}\right\rceil, 
    K=\max\left(512P,\frac{2\log(4096P)+2}{\sigma\log 2}+12\right).
    $$
 
@@ -234,7 +234,7 @@ smoothness. The proof uses this one density throughout.
    subtraction. [Invert](../HyperbolicCorners/Auto/Invert.lean) uses
 
    $$
-   c=1/(4K),\ \ \  R_{\rm up}=\exp(\max\{10,(4K\log3)^2\}).
+   c=1/(4K),  R_{\rm up}=\exp(\max\{10,(4K\log3)^2\}).
    $$
 
    Inner regularity now gives the upper bound for $M(R)$.
