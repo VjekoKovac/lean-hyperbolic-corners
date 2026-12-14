@@ -77,8 +77,8 @@ The formal proof constructs this graph as follows.
    lattice meets $W$ and avoids $E$, where
 
    $$
-   W=\{(u,v):Q^{-3}<v<Q^{-2},\ |uv|<\eta\}, 
-   E=\{(u,v):Q^3<u<Q^8,\ |uv|<2\eta\}.
+   W=\{(u,v):Q^{-3}<v<Q^{-2}, |uv|<\eta\}, 
+   E=\{(u,v):Q^3<u<Q^8, |uv|<2\eta\}.
    $$
 
    With $Q\ge4$, $12/Q\le\eta\le1$, determinant in $[1,2]$, all six
