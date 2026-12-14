@@ -81,10 +81,10 @@ Put $\alpha=1/20000000$ and $\eta=\alpha/\log Q$. A good affine
 lattice meets $W$ and avoids $E$, where
 
 ```math
-\begin{aligned}
-W &= \{(u,v) : Q^{-3}<v<Q^{-2},\quad |uv|<\eta\}, \\
-E &= \{(u,v) : Q^3<u<Q^8,\quad |uv|<2\eta\}.
-\end{aligned}
+\begin{array}{l}
+W = \{(u,v) : Q^{-3}<v<Q^{-2},\quad |uv|<\eta\}, \\[3pt]
+E = \{(u,v) : Q^3<u<Q^8,\quad |uv|<2\eta\}.
+\end{array}
 ```
 
 With $Q\ge4$, $12/Q\le\eta\le1$, determinant in $[1,2]$, all six
@@ -216,10 +216,10 @@ $0\log 0=0$. Nesting cancels the tangent term.
 **3. Constants.** Define $P=\max(48048,256B)$ and choose
 
 ```math
-\begin{aligned}
-d &= \left\lceil\frac{\log(4096P)+2L}{\sigma\log 2}\right\rceil, \\
-K &= \max\left(512P,\frac{2\log(4096P)+2}{\sigma\log 2}+12\right).
-\end{aligned}
+\begin{array}{l}
+d = \left\lceil\frac{\log(4096P)+2L}{\sigma\log 2}\right\rceil, \\[3pt]
+K&= \max\left(512P,\frac{2\log(4096P)+2}{\sigma\log 2}+12\right).
+\end{array}
 ```
 
 Then $d\ge1$, $P2^{-d\sigma}\le\beta^2/4$ and $d+5\le KL$.
