@@ -82,7 +82,7 @@ lattice meets $W$ and avoids $E$, where
 
 ```math
 \begin{aligned}
-W &= \{(u,v) : Q^{-3}<v<Q^{-2},\quad |uv|<\eta\}, \\[3pt]
+W &= \{(u,v) : Q^{-3}<v<Q^{-2},\quad |uv|<\eta\}, \\
 E &= \{(u,v) : Q^3<u<Q^8,\quad |uv|<2\eta\}.
 \end{aligned}
 ```
@@ -217,7 +217,7 @@ $0\log 0=0$. Nesting cancels the tangent term.
 
 ```math
 \begin{aligned}
-d &= \left\lceil\frac{\log(4096P)+2L}{\sigma\log 2}\right\rceil, \\[3pt]
+d &= \left\lceil\frac{\log(4096P)+2L}{\sigma\log 2}\right\rceil, \\
 K &= \max\left(512P,\frac{2\log(4096P)+2}{\sigma\log 2}+12\right).
 \end{aligned}
 ```
