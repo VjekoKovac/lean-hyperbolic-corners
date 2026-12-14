@@ -81,11 +81,10 @@ Put $\alpha=1/20000000$ and $\eta=\alpha/\log Q$. A good affine
 lattice meets $W$ and avoids $E$, where
 
 ```math
-W = \{(u,v) : Q^{-3} < v < Q^{-2},\ |uv|<\eta\},
-```
-
-```math
-E = \{(u,v) : Q^3 < u < Q^8,\ |uv|<2\eta\}.
+\begin{array}{l}
+W = \{(u,v) \ : \ Q^{-3} < v < Q^{-2},\ |uv|<\eta\},\\[3pt]
+E = \{(u,v) \ : \ Q^3 < u < Q^8,\ |uv|<2\eta\}.
+\end{array}
 ```
 
 With $Q\ge4$, $12/Q\le\eta\le1$, determinant in $[1,2]$, all six
