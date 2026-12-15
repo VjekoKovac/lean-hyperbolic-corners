@@ -51,14 +51,35 @@ status:
       literature_dependencies: []
 automation:
   methods:
+    - method: "other"
+      models: ["ChatGPT-6.3 Astra"]
+      framework: "ChatGPT"
+      tool_setup: >-
+        On 12 December 2026, ChatGPT-6.3 Astra proved both bounds in
+        Theorem 1 under the orchestration of Aleksandar Bulj and
+        Vjekoslav Kovač, as reported in README.md.
     - method: "agent"
       models: ["GPT-6"]
-      framework: "Codex Work Mode, parallel Lean development and separate AI reviews"
+      framework: "Codex Work Mode, Lean formalization"
       tool_setup: "Lean 4.36.0, Lake, pinned Mathlib, Lean Comparator, NanoDa and con-ron. See docs/verification.md."
-      prompting_notes: "Preserve the exact statement of Theorem 1 and follow the manuscript's proofs. Check the solution against a separately reviewed specification and record the trust boundary."
+      prompting_notes: >-
+        Formalize both bounds from the manuscript in Lean, preserve the
+        exact statement of Theorem 1, check the solution against the
+        separately reviewed specification and document the proof and checks.
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "Codex Work Mode, AI review"
+      prompting_notes: >-
+        Compare the Lean statement with the manuscript and review the
+        formal proofs for correctness and clarity. Record each reviewer's
+        contributions and the scope of independent checks in reviews/.
   notes: >-
-    AI agents translated the statement, generated the proofs, adapted existing
-    Lean code, wrote the documentation and performed the indicated reviews.
+    GPT-6 Codex agents used the mathematical proof by ChatGPT-6.3 Astra
+    as the basis for the Lean formalization of Theorem 1. They translated
+    the statement into Lean, developed the formal proofs, adapted existing
+    Lean code and wrote the documentation. Codex agents also reviewed the
+    formalization. Each review identifies the reviewer's contributions
+    and the scope of the independent checks.
 fidelity:
   divergences: >-
     The statement has the full scope of Theorem 1. In the proof, a minimum-norm
